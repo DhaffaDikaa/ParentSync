@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "226659744856",
+    "project_id": "hackjam-parentsync",
+    "storage_bucket": "hackjam-parentsync.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226659744856:android:9cf1a3c6f38c13036a1e2d",
+        "android_client_info": {
+          "package_name": "com.example.hackjam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoLwH1UWBq4lcxVrh_j76Zo605ubb_oXA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
