@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:flutter/foundation.dart';
 
 import 'core/routes/app_route.dart';
 import 'features/auth/providers/auth_provider.dart';
@@ -31,32 +32,34 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await dotenv.load(fileName: ".env");
-
-  await NotificationService.initialize(AppRouter.navigatorKey);
-  await AwesomeNotifications().isNotificationAllowed().then((isAllowed) {
-    if (!isAllowed) {
-      AwesomeNotifications().requestPermissionToSendNotifications();
-    }
-  });
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  await FirebaseMessaging.instance.requestPermission();
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    if (message.notification != null) {
-      NotificationService.showNotification(
-        title: message.notification!.title ?? 'Notifikasi Baru',
-        body: message.notification!.body ?? '',
-      );
-    }
-  });
-
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
 
-  _setupSupabaseRealtime();
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+
+    await NotificationService.initialize(AppRouter.navigatorKey);
+
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      if (message.notification != null) {
+        NotificationService.showNotification(
+          title: message.notification!.title ?? 'Notifikasi Baru',
+          body: message.notification!.body ?? '',
+        );
+      }
+    });
+
+    _setupSupabaseRealtime();
+  } catch (e) {
+    debugPrint("Error Firebase/Notifikasi saat inisialisasi: $e");
+  }
 
   runApp(
     MultiProvider(
@@ -83,12 +86,18 @@ void _setupSupabaseRealtime() {
     final user = data.session?.user;
 
     if (event == AuthChangeEvent.signedIn && user != null) {
-      String? token = await FirebaseMessaging.instance.getToken();
-      if (token != null) {
-        await supabase
-            .from('profiles')
-            .update({'fcm_token': token})
-            .eq('id', user.id);
+      if (!kIsWeb) {
+        try {
+          String? token = await FirebaseMessaging.instance.getToken();
+          if (token != null) {
+            await supabase
+                .from('profiles')
+                .update({'fcm_token': token})
+                .eq('id', user.id);
+          }
+        } catch (e) {
+          debugPrint("Gagal mengambil/menyimpan FCM token: $e");
+        }
       }
 
       supabase

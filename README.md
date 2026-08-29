@@ -1,10 +1,7 @@
 <div align="center">
 
-  <img src="docs/images/app-logo.png" alt="ParentSync logo" width="180" />
+  <img src="'assets/images/logo.png'" alt="ParentSync logo" width="180" />
 
-  <p align="center">
-    <img src="docs/images/app-mockup.png" alt="ParentSync mockup" width="100%" />
-  </p>
 
   # ParentSync
 
@@ -72,3 +69,43 @@ lib/
 │   └── tasks/       # Pembuatan tugas, pelacakan, dan tampilan Urgent Call
 ├── firebase_options.dart # Konfigurasi Firebase untuk layanan Push Notification
 └── main.dart        # Entry point aplikasi dan inisialisasi MultiProvider
+```
+## Getting Started
+
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+*   Flutter SDK installed on your machine.
+*   An editor like VS Code or Android Studio.
+
+### Installation
+
+1.  **Clone the repo**
+    ```sh
+    git clone https://github.com/DhaffaDikaa/ParentSync
+    ```
+2.  **Navigate to the project directory**
+    ```sh
+    cd [DIRECTORY]
+    ```
+3.  **Install dependencies**
+    ```sh
+    flutter pub get
+    ```
+4.  **Run the app**
+    ```sh
+    flutter run
+    ```
+
+---
+
+## Team
+
+<!-- Required. Add or remove rows to match the team. -->
+
+| Name | Role | Responsibilities | Contact |
+| --- | --- | --- | --- |
+| Viona Putri Maghfiroh  | Product Manager | Merancang visi produk, mengelola prioritas fitur, dan menyusun alur kerja aplikasi secara keseluruhan. | https://www.linkedin.com/in/viona-putrim-/recent-activity/all/ |
+| [Tiara Aristawidya] | UI/UX Designer | Merancang antarmuka (UI), membuat mockup, dan memastikan pengalaman pengguna (UX) yang nyaman serta intuitif.| linkedin.com/tiararistaw|
+| Muhammad Dhaffa Andika Natsir Putra | Mobile Engineer | Mengembangkan aplikasi cross-platform dengan Flutter, mengintegrasikan database Supabase | https://www.linkedin.com/in/muhammad-dhaffa-andika/ |
